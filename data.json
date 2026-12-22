@@ -69,6 +69,36 @@
         "Portable Single File Build",
         "Setup File Build"
       ]
+    },
+    {
+      "id": "hallpulsebingo",
+      "title": "HallPulseBingo",
+      "summary": "Offline-first, multi-device hybrid bingo system with QR card verification, print-ready PDF decks, and a live stage display.",
+      "description": "HallPulse Hybrid Bingo is an offline-first, multi-device Bingo management system that runs locally over a private LAN or mobile hotspot from a single laptop server. It pairs physical Bingo balls drawn from a jar with a 25-bit bitwise verification engine, HMAC-SHA256 signed compact hex QR codes, print-ready vector PDF decks, and real-time Socket.IO stage displays.\n\nIncludes four dedicated browser views: a 16:9 Stage Big Screen (/stage) with hero ball calls, 1–75 master board, 1-Away tension badge, confetti win reveal, and synthesized Web Audio SFX; a PIN-protected Admin Controller (/admin) for logging calls, undo/edit mode, custom 5×5 winning patterns, and stage soundboard controls; a mobile-first Roaming QR Scanner (/scan) with torch toggle and manual 4-digit Card ID failsafe; and a Card Deck Studio (/studio) that generates up to 500 unique signed cards and exports 2-up or 4-up vector PDFs with cut marks.",
+      "pricing": "paid",
+      "priceLabel": "Commercial License / Source Available",
+      "platforms": [
+        "Windows",
+        "Web"
+      ],
+      "version": "1.0.0",
+      "releaseTag": "hallpulse-bingo-v1.0.0",
+      "fileSize": "156.6 mb",
+      "checksum": "8150408470a309f8c5202a94ddbe74e75f8191d3af1e0d3d5f78602d9cb4b40b",
+      "downloadUrl": "",
+      "downloads": [],
+      "image": "./assets/bingo.png",
+      "imageTone": "dark",
+      "sourceAvailable": true,
+      "repoVisibility": "Private",
+      "highlights": [
+        "Offline-first local LAN & hotspot server (no internet required)",
+        "Standalone portable Windows executable (HallPulseBingo.exe)",
+        "HMAC-SHA256 signed Level-H QR cards with 25-bit bitwise win verification",
+        "Print-ready 2-up / 4-up vector PDF deck studio (up to 500 unique cards)",
+        "Real-time Socket.IO sync across Stage, Admin, Scanner, and Studio views",
+        "Ed25519 offline machine-bound licensing & scrypt PIN-protected admin panel"
+      ]
     }
   ]
 }

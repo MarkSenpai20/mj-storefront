@@ -41,21 +41,26 @@
     {
       "id": "striplab-studio",
       "title": "StripLab Studio",
-      "summary": "Note: Both files contain the exact same version of StripLab Studio (v1.0.0). Choose Setup for a permanent installation or Portable if you want to carry it on a USB drive and run it immediately.",
-      "description": "## StripLab Studio v1.0.0 (Windows x64)\n\nFirst standalone Windows release of **StripLab Studio** — an offline-first Photobooth Strip Studio, Shape-Tracing Template Editor, Mobile Upload & Layer Editor, and Live TV Display packaged with Electron.\n\n---\n\n### Which file should I download?\n\n| File | Size | Best for | Details |\n| :--- | :--- | :--- | :--- |\n| **`StripLab-Studio-Setup-1.0.0.exe`** | ~134.20 MB | **Daily / dedicated booth PCs** | Standard Windows installer. Lets you choose the install folder, creates Start Menu / Desktop shortcuts, and can be uninstalled cleanly from Windows Settings. |\n| **`StripLab-Studio-Portable-1.0.0.exe`** | ~119.50 MB | **USB drives, quick demos, or locked PCs** | Single standalone executable — no installation or admin rights needed. Double-click to run directly from any folder or flash drive. |\n\n> **Note:** Both files contain the exact same version of StripLab Studio (`v1.0.0`). Choose **Setup** for a permanent installation or **Portable** if you want to carry it on a USB drive and run it immediately.\n\n---\n\n### What's Included in v1.0.0\n- **Operator Control Panel (`/`)** — Queue & Gallery manager (search, filter, Spotlight re-push, Hide/Restore on TV, Download PNG, Delete), Shape-Tracing Template & Hole Detector, Event Hero Editor, and offline QR code connection panel.\n- **Mobile Upload & Layer Editor (`/upload`)** — 4-step workflow with auto-increment control numbers, filename sanitization, template picker, drag/pinch-zoom canvas compositor with silhouette masking, layer controls (Bring Forward / Send Backward / Lock / Hide), and native-resolution PNG export.\n- **Live TV Display (`/display`)** — Multi-window kiosk display supporting **Spotlight + Wall**, **Floating Wall**, and **Slideshow Carousel** modes, toggleable corner QR badge, and keyboard shortcuts (`F` for fullscreen, `R` to replay latest).\n- **3 Built-In Sample Templates** — Generated automatically on first launch (`2x6 Classic 3-Slot Strip`, `4-Slot Grid Polaroid`, and `Wavy Shaped 3-Slot Collage`).\n- **Offline Embedded Server** — Runs locally on `http://localhost:3000` with full SPA routing and custom matte-dark app icon.\n\n---\n\n### Notes\n- **System Requirements:** Windows 10 / 11 (64-bit).\n- **Windows SmartScreen:** This build is unsigned, so Windows may show a *\"Windows protected your PC\"* prompt on first launch. Click **More info → Run anyway** to open the app.\n- **Port 3000:** If another app is already using port `3000`, StripLab Studio will reuse the existing server instead of crashing.",
-      "pricing": "paid",
-      "priceLabel": "$84",
+      "summary": "Offline-first photobooth strip studio with shape-tracing templates, mobile upload, and live TV display.",
+      "description": "StripLab Studio is an offline-first photobooth strip studio designed for events, booths, and kiosks. It combines a desktop operator control panel, an automatic shape-tracing template editor, a mobile guest upload and layer editor, and a live second-screen TV display in one self-contained application with no external internet connection required.\n\nOperators can manage exported strips through a built-in queue and gallery with search, filtering, spotlight replay, TV visibility toggles, and PNG downloads. Templates can be created by importing transparent PNG overlays, using automatic alpha-channel contour tracing with cutout bleed adjustment, or editing and ordering slots manually. Three sample templates are included out of the box so you can start right away.\n\nGuests can scan an offline QR code to open the mobile upload workflow, enter their name with auto-incremented control numbers, pick a template, adjust photos with drag, zoom, rotate, swap, and layer controls, and export high-resolution PNG strips directly to the live display. The live TV display supports Spotlight with Wall, Floating Wall, and Slideshow Carousel modes, customizable event hero branding, a toggleable corner QR badge, and fullscreen kiosk controls.\n\nAvailable for Windows 10 and 11 (64-bit) as either a Setup installer for permanent booth computers or a Portable executable that runs directly from any folder or USB drive without installation.",
+      "pricing": "free",
+      "priceLabel": "Free Release",
       "platforms": [
         "Windows",
-        "Android",
         "Web"
       ],
       "version": "1.0.0",
       "releaseTag": "striplab-studio-v1.0.0",
-      "fileSize": "134 mb",
+      "fileSize": "120",
       "checksum": "",
-      "downloadUrl": "",
-      "downloads": [],
+      "downloadUrl": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.0.0/StripLab-Studio-Portable-1.0.0.exe",
+      "downloads": [
+        {
+          "label": "Setup Release",
+          "fileSize": "134 mb",
+          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.0.0/StripLab-Studio-Setup-1.0.0.exe"
+        }
+      ],
       "image": "./assets/StripLab.png",
       "imageTone": "light",
       "sourceAvailable": true,

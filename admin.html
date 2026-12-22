@@ -1,0 +1,1895 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog Editor — Local data.json Manager</title>
+    <style>
+      /* Swiss-Industrial Monochrome Local Editor — Zero External Dependencies */
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f4f5;
+        --surface-strong: #eaeaea;
+        --ink: #0a0a0a;
+        --ink-secondary: #3f3f46;
+        --ink-muted: #52525b;
+        --border: #d4d4d8;
+        --border-strong: #0a0a0a;
+        --accent: #0a0a0a;
+        --accent-ink: #ffffff;
+        --danger: #991b1b;
+        --font-sans: "Helvetica Neue", Helvetica, "Liberation Sans", Arial, system-ui, -apple-system, sans-serif;
+        --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        --container-max: 1360px;
+        --gutter: clamp(1rem, 2.5vw, 2rem);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --t-fast: 140ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: clip;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      code,
+      pre,
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .container {
+        width: min(100% - (var(--gutter) * 2), var(--container-max));
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        min-height: 4rem;
+      }
+
+      .brand-mark {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .nav-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        text-decoration: none;
+        white-space: nowrap;
+        border-bottom: 1px solid transparent;
+        padding-block: 0.25rem;
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      /* Safety Bar */
+      .safety-strip {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        padding-block: 0.5rem;
+      }
+
+      .safety-text {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 2.375rem;
+        padding: 0.4375rem 0.875rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+      }
+
+      .btn:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #27272a;
+        border-color: #27272a;
+      }
+
+      .btn-outline {
+        border-color: var(--border);
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        border-color: var(--ink);
+        background: var(--surface);
+      }
+
+      .btn-danger {
+        border-color: var(--border);
+        background: var(--bg);
+        color: var(--danger);
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        border-color: var(--danger);
+        background: var(--danger);
+        color: #ffffff;
+      }
+
+      .btn-sm {
+        min-height: 2rem;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+      }
+
+      /* Main Layout */
+      .workspace {
+        flex: 1 0 auto;
+        padding-block: 1.75rem 3rem;
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+        gap: 1.75rem;
+        align-items: start;
+      }
+
+      .editor-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 0;
+      }
+
+      /* Panels */
+      .panel {
+        border: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.875rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .panel-title {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .panel-meta {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .panel-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* Dropzone */
+      .dropzone {
+        border: 1px dashed var(--border-strong);
+        background: var(--surface);
+        padding: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: background-color var(--t-fast) var(--ease);
+      }
+
+      .dropzone.is-dragover {
+        background: var(--surface-strong);
+        border-style: solid;
+      }
+
+      .dropzone-copy {
+        min-width: 0;
+      }
+
+      .dropzone-title {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 700;
+      }
+
+      .dropzone-sub {
+        margin: 0.1875rem 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .dropzone-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .load-status {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+      }
+
+      .load-status.is-error {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      /* Forms */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        min-width: 0;
+      }
+
+      .field.is-full {
+        grid-column: 1 / -1;
+      }
+
+      .field[hidden] {
+        display: none;
+      }
+
+      .field-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .input,
+      .textarea,
+      .select {
+        width: 100%;
+        min-height: 2.375rem;
+        padding: 0.5rem 0.625rem;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.875rem;
+      }
+
+      .input.mono,
+      .textarea.mono {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+      }
+
+      .textarea {
+        min-height: 5.5rem;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .input:focus,
+      .textarea:focus,
+      .select:focus {
+        border-color: var(--ink);
+        outline: none;
+      }
+
+      .input:disabled {
+        background: var(--surface);
+        color: var(--ink-muted);
+        cursor: not-allowed;
+      }
+
+      .field-hint {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .field-error {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--danger);
+      }
+
+      /* Segmented Toggle */
+      .segmented {
+        display: inline-flex;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        width: fit-content;
+      }
+
+      .seg-btn {
+        min-height: 2.25rem;
+        padding: 0.375rem 1rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .seg-btn + .seg-btn {
+        border-left: 1px solid var(--border-strong);
+      }
+
+      .seg-btn.is-active {
+        background: var(--ink);
+        color: var(--accent-ink);
+      }
+
+      /* Platform Checkboxes */
+      .check-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .check-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4375rem;
+        min-height: 2.25rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .check-option input[type="checkbox"] {
+        width: 0.9375rem;
+        height: 0.9375rem;
+        margin: 0;
+        accent-color: #0a0a0a;
+        cursor: pointer;
+      }
+
+      .check-option:has(input:checked) {
+        border-color: var(--ink);
+        background: var(--surface);
+      }
+
+      .toggle-line {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .toggle-line input[type="checkbox"] {
+        width: 1rem;
+        height: 1rem;
+        margin: 0;
+        accent-color: #0a0a0a;
+        cursor: pointer;
+      }
+
+      /* Contacts Matrix */
+      .contact-grid {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--border);
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .contact-channel {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      /* Details disclosure for extra brand fields */
+      .sub-details {
+        border-top: 1px solid var(--border);
+        padding-top: 0.875rem;
+      }
+
+      .sub-summary {
+        cursor: pointer;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        user-select: none;
+      }
+
+      .sub-details[open] .sub-summary {
+        margin-bottom: 0.875rem;
+      }
+
+      /* App List */
+      .app-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--border);
+      }
+
+      .app-list-empty {
+        border: 1px dashed var(--border);
+        background: var(--surface);
+        padding: 1.5rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .app-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .app-row.is-editing {
+        background: var(--surface);
+        margin-inline: -1.25rem;
+        padding-inline: 1.25rem;
+      }
+
+      .app-row-info {
+        min-width: 0;
+        flex: 1 1 14rem;
+      }
+
+      .app-row-title {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .app-row-meta {
+        margin: 0.25rem 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        word-break: break-word;
+      }
+
+      .app-row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+      }
+
+      .form-divider {
+        border: 0;
+        border-top: 1px solid var(--border-strong);
+        margin: 0.25rem 0;
+      }
+
+      .form-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .form-heading {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+      }
+
+      .paid-note {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0.625rem 0.75rem;
+        font-size: 0.8125rem;
+        color: var(--ink-secondary);
+        margin: 0;
+      }
+
+      /* Extra Assets Editor */
+      .asset-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .asset-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1.4fr) auto;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* Right Sticky JSON Preview */
+      .preview-column {
+        position: sticky;
+        top: 1rem;
+        min-width: 0;
+      }
+
+      .json-output {
+        margin: 0;
+        padding: 1rem 1.125rem;
+        background: #0a0a0a;
+        color: #f4f4f5;
+        font-size: 0.75rem;
+        line-height: 1.55;
+        overflow: auto;
+        max-height: calc(100dvh - 14rem);
+        min-height: 22rem;
+        white-space: pre;
+      }
+
+      .preview-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding-block: 1.25rem;
+        background: var(--bg);
+      }
+
+      .footer-text {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 1000;
+        padding: 0.625rem 1rem;
+        background: var(--ink);
+        color: var(--accent-ink);
+        border: 1px solid var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 1080px) {
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .preview-column {
+          position: static;
+        }
+
+        .json-output {
+          max-height: 28rem;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .header-nav {
+          display: none;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-row {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+
+        .asset-row {
+          grid-template-columns: 1fr;
+        }
+
+        .btn {
+          min-height: 2.625rem;
+        }
+
+        .btn-sm {
+          min-height: 2.25rem;
+        }
+
+        .dropzone-actions,
+        .preview-actions {
+          width: 100%;
+        }
+
+        .dropzone-actions .btn,
+        .preview-actions .btn {
+          flex: 1 1 auto;
+        }
+
+        .toast {
+          left: 1rem;
+          right: 1rem;
+          bottom: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <span class="brand-mark">Catalog Editor</span>
+
+        <nav class="header-nav" aria-label="Editor sections">
+          <a class="nav-link" href="#import-section">Load</a>
+          <a class="nav-link" href="#profile-section">Profile &amp; Contacts</a>
+          <a class="nav-link" href="#apps-section">Applications</a>
+          <a class="nav-link" href="#preview-section">JSON Export</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline" id="header-fetch-btn">Load ./data.json</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="safety-strip">
+      <div class="container">
+        <p class="safety-text">
+          Local-only editor: add admin.html to .gitignore so it is never committed or deployed to GitHub Pages.
+        </p>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <div class="container workspace-grid">
+        <div class="editor-column">
+          <!-- Load / Import Panel -->
+          <section class="panel" id="import-section" aria-labelledby="import-heading">
+            <div class="panel-head">
+              <h1 class="panel-title" id="import-heading">01. Load Manifest</h1>
+              <p class="panel-meta" id="source-badge">Blank template</p>
+            </div>
+            <div class="panel-body">
+              <div class="dropzone" id="dropzone">
+                <div class="dropzone-copy">
+                  <p class="dropzone-title">Drop an existing data.json file here</p>
+                  <p class="dropzone-sub">Reads locally in your browser via FileReader. Nothing is uploaded.</p>
+                </div>
+                <div class="dropzone-actions">
+                  <label class="btn btn-primary" for="file-input">Choose JSON File</label>
+                  <input id="file-input" class="sr-only" type="file" accept=".json,application/json" />
+                  <button type="button" class="btn btn-outline" id="fetch-btn">Fetch ./data.json</button>
+                  <button type="button" class="btn btn-outline" id="blank-btn">Blank Template</button>
+                </div>
+              </div>
+              <p class="load-status" id="load-status" role="status" aria-live="polite">
+                Started with a blank valid template. Drop a file or fetch ./data.json to edit an existing catalog.
+              </p>
+            </div>
+          </section>
+
+          <!-- Profile & Contacts Panel -->
+          <section class="panel" id="profile-section" aria-labelledby="profile-heading">
+            <div class="panel-head">
+              <h2 class="panel-title" id="profile-heading">02. Profile &amp; Contacts</h2>
+              <p class="panel-meta">Syncs directly to preview</p>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="brand-name-input">brandName</label>
+                  <input class="input" id="brand-name-input" type="text" placeholder="e.g. Build Archive" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="brand-headline-input">headline</label>
+                  <input class="input" id="brand-headline-input" type="text" placeholder="Compiled builds and private-source systems." />
+                </div>
+                <div class="field is-full">
+                  <label class="field-label" for="brand-tagline-input">tagline</label>
+                  <textarea class="textarea" id="brand-tagline-input" rows="2" placeholder="Short summary displayed under the storefront heading."></textarea>
+                </div>
+              </div>
+
+              <details class="sub-details">
+                <summary class="sub-summary">Additional storefront copy (repoStatus, licensingNote, copyright)</summary>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="brand-status-input">repoStatus</label>
+                    <input class="input" id="brand-status-input" type="text" placeholder="Private source repositories · Direct release distribution" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="brand-copyright-input">copyright</label>
+                    <input class="input" id="brand-copyright-input" type="text" placeholder="2026 Build Archive." />
+                  </div>
+                  <div class="field is-full">
+                    <label class="field-label" for="brand-licensing-input">licensingNote</label>
+                    <textarea class="textarea" id="brand-licensing-input" rows="2" placeholder="Private source licensing note shown below the catalog."></textarea>
+                  </div>
+                </div>
+              </details>
+
+              <div class="contact-grid" id="contacts-container" aria-label="Contact links and handles"></div>
+            </div>
+          </section>
+
+          <!-- Applications CRUD Panel -->
+          <section class="panel" id="apps-section" aria-labelledby="apps-heading">
+            <div class="panel-head">
+              <h2 class="panel-title" id="apps-heading">03. Applications</h2>
+              <p class="panel-meta" id="apps-count-meta">0 entries</p>
+            </div>
+            <div class="panel-body">
+              <div id="apps-list" class="app-list"></div>
+
+              <hr class="form-divider" />
+
+              <div class="form-heading-row">
+                <h3 class="form-heading" id="app-form-heading">Add New Application</h3>
+                <button type="button" class="btn btn-outline btn-sm" id="app-new-btn" hidden>New Blank App</button>
+              </div>
+
+              <form id="app-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="app-title">title *</label>
+                    <input class="input" id="app-title" type="text" placeholder="e.g. SlateDiff" required />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="app-id">id *</label>
+                    <input class="input mono" id="app-id" type="text" placeholder="e.g. slatediff" required />
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-version">version</label>
+                    <input class="input mono" id="app-version" type="text" placeholder="e.g. 1.0.0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="app-release-tag">releaseTag</label>
+                    <input class="input mono" id="app-release-tag" type="text" placeholder="e.g. slatediff-v1.0.0" />
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label">pricing</span>
+                    <div class="segmented" role="group" aria-label="Pricing mode">
+                      <button type="button" class="seg-btn is-active" id="pricing-free-btn" data-pricing="free" aria-pressed="true">Free</button>
+                      <button type="button" class="seg-btn" id="pricing-paid-btn" data-pricing="paid" aria-pressed="false">Paid</button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-price-label">priceLabel</label>
+                    <input class="input" id="app-price-label" type="text" placeholder="Free Release / Source Licensing" />
+                  </div>
+
+                  <div class="field is-full">
+                    <span class="field-label">platforms</span>
+                    <div class="check-grid" id="platform-checks">
+                      <label class="check-option"><input type="checkbox" value="Windows" />Windows</label>
+                      <label class="check-option"><input type="checkbox" value="Android" />Android</label>
+                      <label class="check-option"><input type="checkbox" value="Web" />Web</label>
+                      <label class="check-option"><input type="checkbox" value="macOS" />macOS</label>
+                      <label class="check-option"><input type="checkbox" value="Linux" />Linux</label>
+                    </div>
+                  </div>
+
+                  <div class="field is-full">
+                    <label class="field-label" for="app-summary">summary (optional 1-line card excerpt)</label>
+                    <input class="input" id="app-summary" type="text" placeholder="Leave blank to derive from description." />
+                  </div>
+
+                  <div class="field is-full">
+                    <label class="field-label" for="app-description">description</label>
+                    <textarea class="textarea" id="app-description" rows="3" placeholder="Full description shown inside the application details modal."></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-image">image path</label>
+                    <input class="input mono" id="app-image" type="text" placeholder="./assets/app-preview.jpg" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-image-tone">fallback tone</label>
+                    <select class="select" id="app-image-tone">
+                      <option value="light">Light surface</option>
+                      <option value="dark">Dark surface</option>
+                    </select>
+                  </div>
+
+                  <div class="field is-full">
+                    <label class="field-label" for="app-video-url">videoUrl (optional YouTube guide)</label>
+                    <input class="input mono" id="app-video-url" type="url" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." />
+                    <p class="field-hint">Accepts watch, youtu.be, or embed URLs. Converted to privacy-enhanced embed on the storefront.</p>
+                  </div>
+
+                  <div class="field is-full" id="download-url-field">
+                    <label class="field-label" for="app-download-url">downloadUrl (GitHub Releases asset)</label>
+                    <input class="input mono" id="app-download-url" type="url" placeholder="https://github.com/user/repo/releases/download/app-v1.0.0/app.exe" />
+                  </div>
+
+                  <div class="field is-full" id="paid-download-note" hidden>
+                    <p class="paid-note">
+                      Download URL is disabled for <strong>paid</strong> listings. Visitors will see the Negotiate Source / Contact button instead.
+                    </p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-file-size">fileSize</label>
+                    <input class="input mono" id="app-file-size" type="text" placeholder="e.g. 18.4 MB or Private Source Package" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-sha256">sha256 / checksum</label>
+                    <input class="input mono" id="app-sha256" type="text" placeholder="64-character SHA-256 hash" />
+                  </div>
+
+                  <div class="field is-full" id="extra-downloads-field">
+                    <div class="form-heading-row">
+                      <span class="field-label">extra release assets (.exe, .apk, .zip)</span>
+                      <button type="button" class="btn btn-outline btn-sm" id="add-asset-btn">+ Add Asset</button>
+                    </div>
+                    <div class="asset-list" id="asset-list"></div>
+                  </div>
+
+                  <div class="field is-full">
+                    <label class="field-label" for="app-highlights">highlights (one bullet per line)</label>
+                    <textarea class="textarea" id="app-highlights" rows="3" placeholder="Portable single-file build&#10;Offline SHA-256 verification"></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="app-repo-visibility">repoVisibility</label>
+                    <select class="select" id="app-repo-visibility">
+                      <option value="Private">Private</option>
+                      <option value="Public">Public</option>
+                    </select>
+                  </div>
+
+                  <div class="field" style="justify-content: flex-end;">
+                    <label class="toggle-line">
+                      <input type="checkbox" id="app-source-available" />
+                      <span>sourceAvailable (licensing negotiation open)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <p class="field-error" id="app-form-error" role="alert" hidden></p>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="app-submit-btn">Add Application</button>
+                  <button type="button" class="btn btn-outline" id="app-cancel-btn" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- Live JSON Preview Column -->
+        <aside class="preview-column" id="preview-section" aria-labelledby="preview-heading">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="preview-heading">Live data.json</h2>
+                <p class="panel-meta" id="json-meta">0 apps · 0 bytes</p>
+              </div>
+              <div class="preview-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="copy-json-btn">Copy JSON</button>
+                <button type="button" class="btn btn-primary btn-sm" id="download-json-btn">Download data.json</button>
+              </div>
+            </div>
+            <pre class="json-output mono" id="json-preview" data-testid="json-preview" tabindex="0"></pre>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-text">
+          Reminder: Keep admin.html local only (add it to .gitignore) and deploy only index.html, style.css, app.js, data.json, and assets/.
+        </p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      'use strict';
+
+      /* Pure manifest helpers — zero side effects, testable in Node VM */
+
+      const DEFAULT_CONTACTS = [
+        { id: 'email', label: 'Email', handle: '', url: '', copyValue: '' },
+        { id: 'github', label: 'GitHub', handle: '', url: '', copyValue: '' },
+        { id: 'facebook', label: 'Facebook', handle: '', url: '', copyValue: '' },
+        { id: 'discord', label: 'Discord', handle: '', url: '', copyValue: '' },
+      ];
+
+      function createBlankManifest() {
+        return {
+          brand: {
+            name: '',
+            headline: '',
+            tagline: '',
+            repoStatus: 'Private source repositories · Direct release distribution',
+            licensingNote:
+              'Core repositories remain private. Paid listings include commercial licensing, source-code transfer, or custom deployment negotiation via the contact channels below.',
+            copyright: `${new Date().getFullYear()}`,
+          },
+          contacts: DEFAULT_CONTACTS.map((c) => ({ ...c })),
+          apps: [],
+        };
+      }
+
+      function slugifyId(text) {
+        return String(text ?? '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function normalizeContacts(rawContacts) {
+        const result = DEFAULT_CONTACTS.map((c) => ({ ...c }));
+        const extras = [];
+
+        if (Array.isArray(rawContacts)) {
+          rawContacts.forEach((entry) => {
+            if (!entry || typeof entry !== 'object') return;
+            const key = String(entry.id || entry.label || '').trim().toLowerCase();
+            const target = result.find((c) => c.id === key || c.label.toLowerCase() === key);
+            const normalized = {
+              id: String(entry.id || slugifyId(entry.label || 'contact')),
+              label: String(entry.label || entry.id || 'Contact'),
+              handle: String(entry.handle ?? entry.copyValue ?? '').trim(),
+              url: String(entry.url ?? '').trim(),
+              copyValue: String(entry.copyValue ?? entry.handle ?? '').trim(),
+            };
+            if (target) {
+              target.handle = normalized.handle;
+              target.url = normalized.url;
+              target.copyValue = normalized.copyValue;
+            } else {
+              extras.push(normalized);
+            }
+          });
+        } else if (rawContacts && typeof rawContacts === 'object') {
+          Object.entries(rawContacts).forEach(([k, v]) => {
+            const key = k.trim().toLowerCase();
+            const target = result.find((c) => c.id === key);
+            const val = String(v ?? '').trim();
+            if (target) {
+              target.handle = val;
+              target.copyValue = val;
+              if (key === 'email' && val && !val.startsWith('mailto:')) {
+                target.url = `mailto:${val}`;
+              } else if (val.startsWith('http://') || val.startsWith('https://')) {
+                target.url = val;
+              }
+            }
+          });
+        }
+
+        return [...result, ...extras];
+      }
+
+      function normalizeApp(item, index) {
+        const pricing = String(item.pricing ?? '').trim().toLowerCase() === 'paid' ? 'paid' : 'free';
+        const rawPlatforms = Array.isArray(item.platforms)
+          ? item.platforms
+          : Array.isArray(item.platform)
+            ? item.platform
+            : typeof item.platform === 'string'
+              ? item.platform.split(',')
+              : [];
+        const platforms = rawPlatforms.map((p) => String(p).trim()).filter(Boolean);
+        const downloads = Array.isArray(item.downloads)
+          ? item.downloads
+              .filter((d) => d && typeof d === 'object')
+              .map((d) => ({
+                label: String(d.label ?? '').trim(),
+                fileSize: String(d.fileSize ?? '').trim(),
+                url: String(d.url ?? '').trim(),
+              }))
+              .filter((d) => d.label || d.url)
+          : [];
+        const description = String(item.description ?? '').trim();
+        const summary = String(item.summary ?? '').trim();
+        const checksum = String(item.checksum ?? item.sha256 ?? '').trim();
+        const title = String(item.title ?? '').trim() || `App ${index + 1}`;
+        const id = String(item.id ?? '').trim() || slugifyId(title) || `app-${index + 1}`;
+
+        return {
+          id,
+          title,
+          summary,
+          description,
+          pricing,
+          priceLabel:
+            String(item.priceLabel ?? '').trim() ||
+            (pricing === 'paid' ? 'Source Licensing' : 'Free Release'),
+          platforms,
+          version: String(item.version ?? '').trim(),
+          releaseTag: String(item.releaseTag ?? '').trim(),
+          fileSize: String(item.fileSize ?? '').trim(),
+          checksum: pricing === 'paid' ? checksum : checksum,
+          downloadUrl: pricing === 'paid' ? '' : String(item.downloadUrl ?? '').trim(),
+          downloads: pricing === 'paid' ? [] : downloads,
+          image: String(item.image ?? '').trim(),
+          imageTone: item.imageTone === 'dark' ? 'dark' : 'light',
+          videoUrl: String(item.videoUrl ?? '').trim(),
+          sourceAvailable: Boolean(item.sourceAvailable),
+          repoVisibility: String(item.repoVisibility ?? 'Private').trim() || 'Private',
+          highlights: Array.isArray(item.highlights)
+            ? item.highlights.map((h) => String(h).trim()).filter(Boolean)
+            : [],
+        };
+      }
+
+      function normalizeImportedData(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error('JSON root must be an object.');
+        }
+        const brandObj = raw.brand && typeof raw.brand === 'object' ? raw.brand : {};
+        const appsArray = Array.isArray(raw.apps) ? raw.apps : [];
+        return {
+          brand: {
+            name: String(brandObj.name ?? raw.brandName ?? '').trim(),
+            headline: String(brandObj.headline ?? '').trim(),
+            tagline: String(brandObj.tagline ?? raw.tagline ?? '').trim(),
+            repoStatus: String(brandObj.repoStatus ?? '').trim(),
+            licensingNote: String(brandObj.licensingNote ?? '').trim(),
+            copyright: String(brandObj.copyright ?? '').trim(),
+          },
+          contacts: normalizeContacts(raw.contacts),
+          apps: appsArray.map((item, idx) => normalizeApp(item, idx)),
+        };
+      }
+
+      function moveArrayItem(list, index, delta) {
+        const nextIndex = index + delta;
+        if (index < 0 || index >= list.length || nextIndex < 0 || nextIndex >= list.length) {
+          return list.slice();
+        }
+        const copy = list.slice();
+        const [moved] = copy.splice(index, 1);
+        copy.splice(nextIndex, 0, moved);
+        return copy;
+      }
+
+      function validateAppDraft(draft, existingApps, editingIndex) {
+        if (!draft.title) {
+          return 'Application title is required.';
+        }
+        if (!draft.id) {
+          return 'Application id is required.';
+        }
+        const dupIndex = existingApps.findIndex(
+          (app, idx) => app.id.toLowerCase() === draft.id.toLowerCase() && idx !== editingIndex
+        );
+        if (dupIndex !== -1) {
+          return `An application with id "${draft.id}" already exists.`;
+        }
+        return '';
+      }
+
+      function buildExportJson(manifest) {
+        const cleanBrand = {
+          name: manifest.brand.name,
+          headline: manifest.brand.headline,
+          tagline: manifest.brand.tagline,
+          repoStatus: manifest.brand.repoStatus,
+          licensingNote: manifest.brand.licensingNote,
+          copyright: manifest.brand.copyright,
+        };
+        const cleanContacts = manifest.contacts.map((c) => ({
+          id: c.id,
+          label: c.label,
+          handle: c.handle,
+          url: c.url,
+          copyValue: c.copyValue || c.handle,
+        }));
+        const cleanApps = manifest.apps.map((app) => {
+          const isPaid = app.pricing === 'paid';
+          const fallbackSummary =
+            app.summary ||
+            (app.description ? app.description.split(/(?<=\.)\s+/)[0].slice(0, 180) : '');
+          return {
+            id: app.id,
+            title: app.title,
+            summary: fallbackSummary,
+            description: app.description || fallbackSummary,
+            pricing: isPaid ? 'paid' : 'free',
+            priceLabel: app.priceLabel || (isPaid ? 'Source Licensing' : 'Free Release'),
+            platforms: app.platforms,
+            version: app.version,
+            releaseTag: app.releaseTag,
+            fileSize: app.fileSize,
+            checksum: app.checksum,
+            downloadUrl: isPaid ? '' : app.downloadUrl,
+            downloads: isPaid
+              ? []
+              : (app.downloads || []).filter((d) => d.label && d.url),
+            image: app.image,
+            imageTone: app.imageTone === 'dark' ? 'dark' : 'light',
+            videoUrl: String(app.videoUrl ?? '').trim(),
+            sourceAvailable: Boolean(app.sourceAvailable),
+            repoVisibility: app.repoVisibility || 'Private',
+            highlights: app.highlights,
+          };
+        });
+        return JSON.stringify(
+          { brand: cleanBrand, contacts: cleanContacts, apps: cleanApps },
+          null,
+          2
+        );
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* Browser Controller */
+      if (typeof document !== 'undefined') {
+        const state = {
+          manifest: createBlankManifest(),
+          editingIndex: -1,
+          pendingDeleteIndex: -1,
+          formPricing: 'free',
+          formAssets: [],
+          idTouched: false,
+          toastTimer: null,
+        };
+
+        const el = {
+          sourceBadge: document.getElementById('source-badge'),
+          loadStatus: document.getElementById('load-status'),
+          dropzone: document.getElementById('dropzone'),
+          fileInput: document.getElementById('file-input'),
+          fetchBtn: document.getElementById('fetch-btn'),
+          headerFetchBtn: document.getElementById('header-fetch-btn'),
+          blankBtn: document.getElementById('blank-btn'),
+          brandName: document.getElementById('brand-name-input'),
+          brandHeadline: document.getElementById('brand-headline-input'),
+          brandTagline: document.getElementById('brand-tagline-input'),
+          brandStatus: document.getElementById('brand-status-input'),
+          brandLicensing: document.getElementById('brand-licensing-input'),
+          brandCopyright: document.getElementById('brand-copyright-input'),
+          contactsContainer: document.getElementById('contacts-container'),
+          appsList: document.getElementById('apps-list'),
+          appsCountMeta: document.getElementById('apps-count-meta'),
+          appFormHeading: document.getElementById('app-form-heading'),
+          appNewBtn: document.getElementById('app-new-btn'),
+          appForm: document.getElementById('app-form'),
+          appTitle: document.getElementById('app-title'),
+          appId: document.getElementById('app-id'),
+          appVersion: document.getElementById('app-version'),
+          appReleaseTag: document.getElementById('app-release-tag'),
+          pricingFreeBtn: document.getElementById('pricing-free-btn'),
+          pricingPaidBtn: document.getElementById('pricing-paid-btn'),
+          appPriceLabel: document.getElementById('app-price-label'),
+          platformChecks: document.getElementById('platform-checks'),
+          appSummary: document.getElementById('app-summary'),
+          appDescription: document.getElementById('app-description'),
+          appImage: document.getElementById('app-image'),
+          appImageTone: document.getElementById('app-image-tone'),
+          appVideoUrl: document.getElementById('app-video-url'),
+          downloadUrlField: document.getElementById('download-url-field'),
+          paidDownloadNote: document.getElementById('paid-download-note'),
+          extraDownloadsField: document.getElementById('extra-downloads-field'),
+          appDownloadUrl: document.getElementById('app-download-url'),
+          appFileSize: document.getElementById('app-file-size'),
+          appSha256: document.getElementById('app-sha256'),
+          addAssetBtn: document.getElementById('add-asset-btn'),
+          assetList: document.getElementById('asset-list'),
+          appHighlights: document.getElementById('app-highlights'),
+          appRepoVisibility: document.getElementById('app-repo-visibility'),
+          appSourceAvailable: document.getElementById('app-source-available'),
+          appFormError: document.getElementById('app-form-error'),
+          appSubmitBtn: document.getElementById('app-submit-btn'),
+          appCancelBtn: document.getElementById('app-cancel-btn'),
+          jsonPreview: document.getElementById('json-preview'),
+          jsonMeta: document.getElementById('json-meta'),
+          copyJsonBtn: document.getElementById('copy-json-btn'),
+          downloadJsonBtn: document.getElementById('download-json-btn'),
+          toast: document.getElementById('toast'),
+        };
+
+        function showToast(msg) {
+          el.toast.textContent = msg;
+          el.toast.hidden = false;
+          window.clearTimeout(state.toastTimer);
+          state.toastTimer = window.setTimeout(() => {
+            el.toast.hidden = true;
+          }, 2200);
+        }
+
+        function setLoadStatus(msg, isError) {
+          el.loadStatus.textContent = msg;
+          el.loadStatus.classList.toggle('is-error', Boolean(isError));
+        }
+
+        function renderPreview() {
+          const jsonText = buildExportJson(state.manifest);
+          el.jsonPreview.textContent = jsonText;
+          const bytes = new Blob([jsonText]).size;
+          const count = state.manifest.apps.length;
+          el.jsonMeta.textContent = `${count} ${count === 1 ? 'app' : 'apps'} · ${bytes.toLocaleString()} bytes`;
+          el.appsCountMeta.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+        }
+
+        function renderBrandFields() {
+          const b = state.manifest.brand;
+          el.brandName.value = b.name;
+          el.brandHeadline.value = b.headline;
+          el.brandTagline.value = b.tagline;
+          el.brandStatus.value = b.repoStatus;
+          el.brandLicensing.value = b.licensingNote;
+          el.brandCopyright.value = b.copyright;
+        }
+
+        function renderContacts() {
+          el.contactsContainer.innerHTML = state.manifest.contacts
+            .map(
+              (c, idx) => `
+              <div class="contact-row" data-contact-index="${idx}">
+                <span class="contact-channel">${escapeHtml(c.label)}</span>
+                <input
+                  class="input"
+                  type="text"
+                  data-contact-field="handle"
+                  data-index="${idx}"
+                  value="${escapeHtml(c.handle)}"
+                  aria-label="${escapeHtml(c.label)} handle"
+                  placeholder="${c.id === 'email' ? 'you@domain.com' : '@handle or display text'}"
+                />
+                <input
+                  class="input mono"
+                  type="text"
+                  data-contact-field="url"
+                  data-index="${idx}"
+                  value="${escapeHtml(c.url)}"
+                  aria-label="${escapeHtml(c.label)} URL"
+                  placeholder="${c.id === 'email' ? 'mailto:you@domain.com' : 'https://... (optional)'}"
+                />
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        function renderAppsList() {
+          if (state.manifest.apps.length === 0) {
+            el.appsList.innerHTML =
+              '<div class="app-list-empty">No applications yet. Add one using the form below or load an existing data.json file.</div>';
+            return;
+          }
+
+          el.appsList.innerHTML = state.manifest.apps
+            .map((app, idx) => {
+              const isEditing = idx === state.editingIndex;
+              const isPendingDelete = idx === state.pendingDeleteIndex;
+              const meta = [
+                app.pricing === 'paid' ? 'Paid' : 'Free',
+                app.version ? `v${app.version}` : '',
+                app.platforms.join(' / '),
+                app.releaseTag,
+              ]
+                .filter(Boolean)
+                .join(' · ');
+
+              return `
+                <article class="app-row${isEditing ? ' is-editing' : ''}" data-app-index="${idx}">
+                  <div class="app-row-info">
+                    <p class="app-row-title">${escapeHtml(app.title)}</p>
+                    <p class="app-row-meta">${escapeHtml(meta || app.id)}</p>
+                  </div>
+                  <div class="app-row-actions">
+                    <button type="button" class="btn btn-outline btn-sm" data-app-action="up" data-index="${idx}" ${
+                      idx === 0 ? 'disabled' : ''
+                    } aria-label="Move ${escapeHtml(app.title)} up">Up</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-app-action="down" data-index="${idx}" ${
+                      idx === state.manifest.apps.length - 1 ? 'disabled' : ''
+                    } aria-label="Move ${escapeHtml(app.title)} down">Down</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-app-action="edit" data-index="${idx}" aria-label="Edit ${escapeHtml(app.title)}">Edit</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-app-action="duplicate" data-index="${idx}" aria-label="Duplicate ${escapeHtml(app.title)}">Duplicate</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-app-action="delete" data-index="${idx}" aria-label="${
+                      isPendingDelete ? `Confirm delete ${escapeHtml(app.title)}` : `Delete ${escapeHtml(app.title)}`
+                    }">${isPendingDelete ? 'Confirm Delete' : 'Delete'}</button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        function setPricingToggle(pricing) {
+          const isPaid = pricing === 'paid';
+          state.formPricing = isPaid ? 'paid' : 'free';
+          el.pricingFreeBtn.classList.toggle('is-active', !isPaid);
+          el.pricingFreeBtn.setAttribute('aria-pressed', !isPaid ? 'true' : 'false');
+          el.pricingPaidBtn.classList.toggle('is-active', isPaid);
+          el.pricingPaidBtn.setAttribute('aria-pressed', isPaid ? 'true' : 'false');
+
+          el.downloadUrlField.hidden = isPaid;
+          el.appDownloadUrl.disabled = isPaid;
+          el.paidDownloadNote.hidden = !isPaid;
+          el.extraDownloadsField.hidden = isPaid;
+        }
+
+        function renderAssetsEditor() {
+          if (state.formAssets.length === 0) {
+            el.assetList.innerHTML = '';
+            return;
+          }
+          el.assetList.innerHTML = state.formAssets
+            .map(
+              (asset, idx) => `
+              <div class="asset-row" data-asset-index="${idx}">
+                <input class="input" type="text" data-asset-field="label" data-index="${idx}" value="${escapeHtml(
+                  asset.label
+                )}" placeholder="Android APK (.apk)" aria-label="Asset ${idx + 1} label" />
+                <input class="input mono" type="text" data-asset-field="fileSize" data-index="${idx}" value="${escapeHtml(
+                  asset.fileSize
+                )}" placeholder="9.2 MB" aria-label="Asset ${idx + 1} size" />
+                <input class="input mono" type="url" data-asset-field="url" data-index="${idx}" value="${escapeHtml(
+                  asset.url
+                )}" placeholder="https://github.com/..." aria-label="Asset ${idx + 1} URL" />
+                <button type="button" class="btn btn-danger btn-sm" data-asset-remove="${idx}" aria-label="Remove asset ${idx + 1}">Remove</button>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        function resetAppForm() {
+          state.editingIndex = -1;
+          state.idTouched = false;
+          state.formAssets = [];
+          el.appForm.reset();
+          el.appImageTone.value = 'light';
+          el.appRepoVisibility.value = 'Private';
+          el.appFormError.hidden = true;
+          el.appFormHeading.textContent = 'Add New Application';
+          el.appSubmitBtn.textContent = 'Add Application';
+          el.appCancelBtn.hidden = true;
+          el.appNewBtn.hidden = true;
+          setPricingToggle('free');
+          renderAssetsEditor();
+          renderAppsList();
+        }
+
+        function loadAppIntoForm(idx) {
+          const app = state.manifest.apps[idx];
+          if (!app) return;
+          state.editingIndex = idx;
+          state.pendingDeleteIndex = -1;
+          state.idTouched = true;
+          state.formAssets = (app.downloads || []).map((d) => ({ ...d }));
+
+          el.appTitle.value = app.title;
+          el.appId.value = app.id;
+          el.appVersion.value = app.version;
+          el.appReleaseTag.value = app.releaseTag;
+          el.appPriceLabel.value = app.priceLabel;
+          el.appSummary.value = app.summary;
+          el.appDescription.value = app.description;
+          el.appImage.value = app.image;
+          el.appImageTone.value = app.imageTone === 'dark' ? 'dark' : 'light';
+          el.appVideoUrl.value = app.videoUrl || '';
+          el.appDownloadUrl.value = app.downloadUrl;
+          el.appFileSize.value = app.fileSize;
+          el.appSha256.value = app.checksum;
+          el.appHighlights.value = (app.highlights || []).join('\n');
+          el.appRepoVisibility.value = app.repoVisibility || 'Private';
+          el.appSourceAvailable.checked = Boolean(app.sourceAvailable);
+
+          el.platformChecks.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+            box.checked = app.platforms.some(
+              (p) => p.toLowerCase() === box.value.toLowerCase()
+            );
+          });
+
+          setPricingToggle(app.pricing);
+          renderAssetsEditor();
+          el.appFormError.hidden = true;
+          el.appFormHeading.textContent = `Editing: ${app.title}`;
+          el.appSubmitBtn.textContent = 'Save Changes';
+          el.appCancelBtn.hidden = false;
+          el.appNewBtn.hidden = false;
+          renderAppsList();
+          el.appTitle.focus({ preventScroll: false });
+        }
+
+        function collectAppDraft() {
+          const platforms = Array.from(
+            el.platformChecks.querySelectorAll('input[type="checkbox"]:checked')
+          ).map((box) => box.value);
+
+          const isPaid = state.formPricing === 'paid';
+          const highlights = el.appHighlights.value
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+
+          return {
+            id: el.appId.value.trim(),
+            title: el.appTitle.value.trim(),
+            summary: el.appSummary.value.trim(),
+            description: el.appDescription.value.trim(),
+            pricing: isPaid ? 'paid' : 'free',
+            priceLabel:
+              el.appPriceLabel.value.trim() ||
+              (isPaid ? 'Source Licensing' : 'Free Release'),
+            platforms,
+            version: el.appVersion.value.trim(),
+            releaseTag: el.appReleaseTag.value.trim(),
+            fileSize: el.appFileSize.value.trim(),
+            checksum: el.appSha256.value.trim(),
+            downloadUrl: isPaid ? '' : el.appDownloadUrl.value.trim(),
+            downloads: isPaid
+              ? []
+              : state.formAssets
+                  .map((d) => ({
+                    label: d.label.trim(),
+                    fileSize: d.fileSize.trim(),
+                    url: d.url.trim(),
+                  }))
+                  .filter((d) => d.label && d.url),
+            image: el.appImage.value.trim(),
+            imageTone: el.appImageTone.value === 'dark' ? 'dark' : 'light',
+            videoUrl: el.appVideoUrl.value.trim(),
+            sourceAvailable: el.appSourceAvailable.checked,
+            repoVisibility: el.appRepoVisibility.value || 'Private',
+            highlights,
+          };
+        }
+
+        function applyManifest(manifest, sourceLabel) {
+          state.manifest = manifest;
+          state.pendingDeleteIndex = -1;
+          resetAppForm();
+          renderBrandFields();
+          renderContacts();
+          renderAppsList();
+          renderPreview();
+          el.sourceBadge.textContent = sourceLabel;
+        }
+
+        function readJsonFile(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              const normalized = normalizeImportedData(parsed);
+              applyManifest(normalized, `Loaded: ${file.name}`);
+              setLoadStatus(`Loaded ${file.name} (${normalized.apps.length} apps).`, false);
+              showToast(`Loaded ${file.name}`);
+            } catch (err) {
+              setLoadStatus(
+                `Invalid JSON in ${file.name}: ${err instanceof Error ? err.message : 'parse error'}`,
+                true
+              );
+            }
+          };
+          reader.onerror = () => {
+            setLoadStatus(`Failed to read ${file.name}.`, true);
+          };
+          reader.readAsText(file);
+        }
+
+        async function fetchLocalDataJson() {
+          setLoadStatus('Fetching ./data.json ...', false);
+          try {
+            const res = await fetch('./data.json', { cache: 'no-store' });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const parsed = await res.json();
+            const normalized = normalizeImportedData(parsed);
+            applyManifest(normalized, 'Loaded: ./data.json');
+            setLoadStatus(`Fetched ./data.json (${normalized.apps.length} apps).`, false);
+            showToast('Loaded ./data.json');
+          } catch (err) {
+            setLoadStatus(
+              `Could not fetch ./data.json (${err instanceof Error ? err.message : 'network error'}). If opened via file://, drop the file instead.`,
+              true
+            );
+          }
+        }
+
+        async function copyJsonToClipboard() {
+          const text = buildExportJson(state.manifest);
+          let ok = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            } catch {
+              ok = false;
+            }
+          }
+          if (!ok) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              ok = document.execCommand('copy');
+            } catch {
+              ok = false;
+            }
+            document.body.removeChild(ta);
+          }
+          showToast(ok ? 'Copied JSON' : 'Unable to copy JSON');
+        }
+
+        function downloadDataJson() {
+          const text = buildExportJson(state.manifest);
+          const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'data.json';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Downloaded data.json');
+        }
+
+        function bindEvents() {
+          el.fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) readJsonFile(file);
+            e.target.value = '';
+          });
+
+          ['dragenter', 'dragover'].forEach((evt) => {
+            el.dropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              el.dropzone.classList.add('is-dragover');
+            });
+          });
+          ['dragleave', 'drop'].forEach((evt) => {
+            el.dropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              el.dropzone.classList.remove('is-dragover');
+            });
+          });
+          el.dropzone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) readJsonFile(file);
+          });
+
+          el.fetchBtn.addEventListener('click', fetchLocalDataJson);
+          el.headerFetchBtn.addEventListener('click', fetchLocalDataJson);
+
+          el.blankBtn.addEventListener('click', () => {
+            applyManifest(createBlankManifest(), 'Blank template');
+            setLoadStatus('Reset to a blank valid template.', false);
+            showToast('Blank template ready');
+          });
+
+          const brandMap = [
+            [el.brandName, 'name'],
+            [el.brandHeadline, 'headline'],
+            [el.brandTagline, 'tagline'],
+            [el.brandStatus, 'repoStatus'],
+            [el.brandLicensing, 'licensingNote'],
+            [el.brandCopyright, 'copyright'],
+          ];
+          brandMap.forEach(([input, key]) => {
+            input.addEventListener('input', () => {
+              state.manifest.brand[key] = input.value;
+              renderPreview();
+            });
+          });
+
+          el.contactsContainer.addEventListener('input', (e) => {
+            const target = e.target;
+            if (!target.matches('[data-contact-field]')) return;
+            const idx = Number(target.getAttribute('data-index'));
+            const field = target.getAttribute('data-contact-field');
+            const entry = state.manifest.contacts[idx];
+            if (!entry) return;
+            entry[field] = target.value;
+            if (field === 'handle') {
+              entry.copyValue = target.value;
+              if (entry.id === 'email') {
+                const emailVal = target.value.trim();
+                const urlInput = el.contactsContainer.querySelector(
+                  `[data-contact-field="url"][data-index="${idx}"]`
+                );
+                if (!entry.url || entry.url.startsWith('mailto:')) {
+                  entry.url = emailVal ? `mailto:${emailVal}` : '';
+                  if (urlInput) urlInput.value = entry.url;
+                }
+              }
+            }
+            renderPreview();
+          });
+
+          el.appTitle.addEventListener('input', () => {
+            if (!state.idTouched && state.editingIndex === -1) {
+              el.appId.value = slugifyId(el.appTitle.value);
+            }
+          });
+          el.appId.addEventListener('input', () => {
+            state.idTouched = true;
+          });
+
+          el.pricingFreeBtn.addEventListener('click', () => setPricingToggle('free'));
+          el.pricingPaidBtn.addEventListener('click', () => setPricingToggle('paid'));
+
+          el.addAssetBtn.addEventListener('click', () => {
+            state.formAssets.push({ label: '', fileSize: '', url: '' });
+            renderAssetsEditor();
+          });
+
+          el.assetList.addEventListener('input', (e) => {
+            const input = e.target;
+            if (!input.matches('[data-asset-field]')) return;
+            const idx = Number(input.getAttribute('data-index'));
+            const field = input.getAttribute('data-asset-field');
+            if (state.formAssets[idx]) {
+              state.formAssets[idx][field] = input.value;
+            }
+          });
+
+          el.assetList.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('[data-asset-remove]');
+            if (!removeBtn) return;
+            const idx = Number(removeBtn.getAttribute('data-asset-remove'));
+            state.formAssets.splice(idx, 1);
+            renderAssetsEditor();
+          });
+
+          el.appForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const draft = collectAppDraft();
+            const error = validateAppDraft(draft, state.manifest.apps, state.editingIndex);
+            if (error) {
+              el.appFormError.textContent = error;
+              el.appFormError.hidden = false;
+              return;
+            }
+            el.appFormError.hidden = true;
+            if (state.editingIndex >= 0) {
+              state.manifest.apps[state.editingIndex] = draft;
+              showToast(`Updated ${draft.title}`);
+            } else {
+              state.manifest.apps.push(draft);
+              showToast(`Added ${draft.title}`);
+            }
+            resetAppForm();
+            renderPreview();
+          });
+
+          el.appCancelBtn.addEventListener('click', resetAppForm);
+          el.appNewBtn.addEventListener('click', resetAppForm);
+
+          el.appsList.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-app-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-app-action');
+            const idx = Number(btn.getAttribute('data-index'));
+            const apps = state.manifest.apps;
+            if (!apps[idx]) return;
+
+            if (action === 'edit') {
+              loadAppIntoForm(idx);
+              return;
+            }
+            if (action === 'up') {
+              state.manifest.apps = moveArrayItem(apps, idx, -1);
+              if (state.editingIndex === idx) state.editingIndex = idx - 1;
+              else if (state.editingIndex === idx - 1) state.editingIndex = idx;
+              state.pendingDeleteIndex = -1;
+              renderAppsList();
+              renderPreview();
+              return;
+            }
+            if (action === 'down') {
+              state.manifest.apps = moveArrayItem(apps, idx, 1);
+              if (state.editingIndex === idx) state.editingIndex = idx + 1;
+              else if (state.editingIndex === idx + 1) state.editingIndex = idx;
+              state.pendingDeleteIndex = -1;
+              renderAppsList();
+              renderPreview();
+              return;
+            }
+            if (action === 'duplicate') {
+              const source = apps[idx];
+              let copyNum = 1;
+              let newId = `${source.id}-copy`;
+              while (apps.some((a) => a.id === newId)) {
+                copyNum += 1;
+                newId = `${source.id}-copy-${copyNum}`;
+              }
+              const clone = {
+                ...source,
+                id: newId,
+                title: `${source.title} (Copy)`,
+                platforms: source.platforms.slice(),
+                downloads: (source.downloads || []).map((d) => ({ ...d })),
+                highlights: (source.highlights || []).slice(),
+              };
+              state.manifest.apps.splice(idx + 1, 0, clone);
+              state.pendingDeleteIndex = -1;
+              renderAppsList();
+              renderPreview();
+              showToast(`Duplicated ${source.title}`);
+              return;
+            }
+            if (action === 'delete') {
+              if (state.pendingDeleteIndex !== idx) {
+                state.pendingDeleteIndex = idx;
+                renderAppsList();
+                return;
+              }
+              const removed = apps[idx].title;
+              state.manifest.apps.splice(idx, 1);
+              state.pendingDeleteIndex = -1;
+              if (state.editingIndex === idx) resetAppForm();
+              else if (state.editingIndex > idx) state.editingIndex -= 1;
+              renderAppsList();
+              renderPreview();
+              showToast(`Deleted ${removed}`);
+            }
+          });
+
+          el.copyJsonBtn.addEventListener('click', copyJsonToClipboard);
+          el.downloadJsonBtn.addEventListener('click', downloadDataJson);
+        }
+
+        bindEvents();
+        applyManifest(createBlankManifest(), 'Blank template');
+      }
+    </script>
+  </body>
+</html>

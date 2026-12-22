@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Build Archive — Software Releases &amp; Licensing</title>
+    <meta
+      name="description"
+      content="Zero-dependency static storefront for compiled software releases and private-source licensing."
+    />
+    <meta property="og:title" content="Build Archive — Software Releases &amp; Licensing" />
+    <meta
+      property="og:description"
+      content="Zero-dependency static storefront for compiled software releases and private-source licensing."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand-mark" href="#top" id="brand-name">Build Archive</a>
+
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="#catalog">Catalog</a>
+            <a class="nav-link" href="#distribution">Distribution</a>
+            <a class="nav-link" href="#licensing">Licensing</a>
+            <a class="nav-link" href="#contact-footer">Channels</a>
+          </nav>
+
+          <button
+            type="button"
+            class="btn btn-primary header-cta"
+            id="header-contact-btn"
+          >
+            Contact
+          </button>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow" id="repo-status-line">
+                Loading release registry...
+              </p>
+              <h1 class="hero-title" id="hero-title">
+                Compiled builds and private-source systems.
+              </h1>
+              <p class="hero-tagline" id="hero-tagline">
+                Direct binaries distributed through GitHub Releases, alongside
+                commercial source licensing available upon inquiry.
+              </p>
+            </div>
+
+            <div class="hero-metrics" aria-label="Catalog summary">
+              <div class="metric-cell">
+                <span class="metric-label">Total Releases</span>
+                <span class="metric-value mono" id="metric-total">—</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Free Binaries</span>
+                <span class="metric-value mono" id="metric-free">—</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Private Source</span>
+                <span class="metric-value mono" id="metric-paid">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="catalog-section"
+          id="catalog"
+          aria-labelledby="catalog-heading"
+        >
+          <div class="container">
+            <div class="section-head">
+              <h2 class="section-title" id="catalog-heading">Release Catalog</h2>
+              <p class="result-count mono" id="result-count" aria-live="polite">
+                0 of 0
+              </p>
+            </div>
+
+            <div class="toolbar" role="search" aria-label="Filter applications">
+              <div class="search-field">
+                <label class="sr-only" for="search-input">Search applications</label>
+                <input
+                  id="search-input"
+                  class="search-input"
+                  type="search"
+                  placeholder="Search by name, platform, or tag..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="filter-group" aria-label="Filter by pricing">
+                <span class="filter-label">Pricing</span>
+                <div class="segmented" id="pricing-filters" role="group" aria-label="Pricing options">
+                  <button type="button" class="seg-btn is-active" data-pricing="all" aria-pressed="true">All</button>
+                  <button type="button" class="seg-btn" data-pricing="free" aria-pressed="false">Free</button>
+                  <button type="button" class="seg-btn" data-pricing="paid" aria-pressed="false">Paid</button>
+                </div>
+              </div>
+
+              <div class="filter-group" aria-label="Filter by platform">
+                <span class="filter-label">Platform</span>
+                <div class="segmented" id="platform-filters" role="group" aria-label="Platform options">
+                  <button type="button" class="seg-btn is-active" data-platform="all" aria-pressed="true">All</button>
+                  <button type="button" class="seg-btn" data-platform="Windows" aria-pressed="false">Windows</button>
+                  <button type="button" class="seg-btn" data-platform="Android" aria-pressed="false">Android</button>
+                  <button type="button" class="seg-btn" data-platform="Web" aria-pressed="false">Web</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="catalog-state" class="catalog-state" role="status" aria-live="polite">
+              <p class="state-title">Loading registry</p>
+              <p class="state-body">Fetching catalog manifest from <code>./data.json</code>.</p>
+            </div>
+
+            <div id="app-grid" class="app-grid" data-testid="app-grid" hidden></div>
+          </div>
+        </section>
+
+        <section
+          class="info-section"
+          id="distribution"
+          aria-labelledby="distribution-heading"
+        >
+          <div class="container info-grid">
+            <article class="info-cell" id="licensing">
+              <h2 class="info-title" id="distribution-heading">01. Direct Release Verification</h2>
+              <p class="info-text">
+                Free binaries download straight from GitHub Releases in this
+                repository. Unsigned desktop and mobile builds may trigger
+                Windows SmartScreen or Android Unknown Sources prompts; compare
+                the published SHA-256 hash before executing.
+              </p>
+            </article>
+            <article class="info-cell">
+              <h2 class="info-title">02. Private Source Licensing</h2>
+              <p class="info-text" id="licensing-note">
+                Commercial systems remain in private repositories. Inquiries for
+                source access, custom builds, or deployment rights are handled
+                directly by email or listed developer channels.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="contact-footer">
+        <div class="container footer-inner">
+          <div class="footer-meta">
+            <p class="footer-brand" id="footer-brand">Build Archive</p>
+            <p class="footer-copy" id="footer-copy">
+              Static storefront powered by a single JSON manifest.
+            </p>
+          </div>
+          <div class="footer-links" id="footer-links" aria-label="Contact channels"></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Application Details Modal -->
+    <dialog
+      id="details-modal"
+      class="modal"
+      aria-labelledby="details-title"
+      aria-modal="true"
+    >
+      <div class="modal-frame">
+        <header class="modal-header">
+          <div class="modal-heading-group">
+            <p class="modal-kicker mono" id="details-kicker"></p>
+            <h2 class="modal-title" id="details-title">Application</h2>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline btn-close"
+            id="details-close-btn"
+            aria-label="Close application details"
+          >
+            Close
+          </button>
+        </header>
+
+        <div class="modal-body" id="details-body"></div>
+
+        <footer class="modal-footer" id="details-footer"></footer>
+      </div>
+    </dialog>
+
+    <!-- Contact / Source Negotiation Modal -->
+    <dialog
+      id="contact-modal"
+      class="modal modal-compact"
+      aria-labelledby="contact-title"
+      aria-modal="true"
+    >
+      <div class="modal-frame">
+        <header class="modal-header">
+          <div class="modal-heading-group">
+            <p class="modal-kicker mono" id="contact-kicker">Direct Channels</p>
+            <h2 class="modal-title" id="contact-title">Contact &amp; Licensing</h2>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline btn-close"
+            id="contact-close-btn"
+            aria-label="Close contact dialog"
+          >
+            Close
+          </button>
+        </header>
+
+        <div class="modal-body" id="contact-body"></div>
+
+        <footer class="modal-footer" id="contact-footer-actions"></footer>
+      </div>
+    </dialog>
+
+    <div
+      id="toast"
+      class="toast mono"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <noscript>
+      <div class="noscript-banner">
+        JavaScript is required to load the release catalog from data.json.
+      </div>
+    </noscript>
+  </body>
+</html>

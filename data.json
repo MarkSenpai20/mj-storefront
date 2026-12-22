@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "Build Archive",
+    "headline": "Compiled builds and private-source systems.",
+    "tagline": "Standalone desktop and mobile binaries distributed via GitHub Releases, alongside private-repository systems available for licensing.",
+    "repoStatus": "Private source repositories · Direct release distribution",
+    "licensingNote": "Core repositories remain private. Paid listings include commercial licensing, source-code transfer, or custom deployment negotiation via the contact channels below.",
+    "copyright": "2026 Build Archive. Static release registry."
+  },
+  "contacts": [
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "dev@example.com",
+      "url": "mailto:dev@example.com",
+      "copyValue": "dev@example.com"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "github.com/your-username",
+      "url": "https://github.com/your-username",
+      "copyValue": "https://github.com/your-username"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "handle": "facebook.com/your-handle",
+      "url": "https://facebook.com/your-handle",
+      "copyValue": "https://facebook.com/your-handle"
+    },
+    {
+      "id": "discord",
+      "label": "Discord",
+      "handle": "@your_handle",
+      "url": "",
+      "copyValue": "@your_handle"
+    }
+  ],
+  "apps": [
+    {
+      "id": "slatediff",
+      "title": "SlateDiff",
+      "summary": "Offline folder and binary comparison tool built for fast checksum verification and local directory audits.",
+      "description": "SlateDiff compares local directory trees and single binary artifacts without uploading files or requiring a runtime installer. Review structural changes side by side, inspect added or removed entries with timestamps and byte sizes, and export plain-text audit manifests directly from the desktop or Android companion build.",
+      "pricing": "free",
+      "priceLabel": "Free Release",
+      "platforms": ["Windows", "Android"],
+      "version": "1.4.2",
+      "releaseTag": "slatediff-v1.4.2",
+      "fileSize": "18.4 MB",
+      "checksum": "8f14e45fceea167a5a36dedd4bea2543a9b7c2d10e48f3a1204c9e2b77d6a510",
+      "downloadUrl": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-win-x64.exe",
+      "downloads": [
+        {
+          "label": "Windows x64 Portable (.exe)",
+          "fileSize": "18.4 MB",
+          "url": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-win-x64.exe"
+        },
+        {
+          "label": "Android Companion (.apk)",
+          "fileSize": "9.2 MB",
+          "url": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-android.apk"
+        }
+      ],
+      "image": "./assets/slatediff.jpg",
+      "imageTone": "light",
+      "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "sourceAvailable": false,
+      "repoVisibility": "Private",
+      "highlights": [
+        "Portable single-file Windows executable with zero registry writes",
+        "Android APK viewer for reviewing exported directory diff reports",
+        "Built-in SHA-256 hash check before confirming file replacements"
+      ]
+    },
+    {
+      "id": "ledgergrid",
+      "title": "LedgerGrid",
+      "summary": "Offline-first inventory, stock ledger, and dispatch tracking system designed for small warehouses and local operations.",
+      "description": "LedgerGrid manages SKU catalogs, aisle locations, reorder thresholds, and daily dispatch queues from a fast local database with zero mandatory cloud subscription. Built for teams that need predictable desktop and LAN web access, clean CSV exports, and full ownership of the underlying source code.",
+      "pricing": "paid",
+      "priceLabel": "Source Licensing",
+      "platforms": ["Windows", "Web"],
+      "version": "2.1.0",
+      "releaseTag": "ledgergrid-v2.1.0",
+      "fileSize": "Private Source Package",
+      "checksum": "",
+      "downloadUrl": "",
+      "downloads": [],
+      "image": "./assets/ledgergrid.jpg",
+      "imageTone": "dark",
+      "videoUrl": "",
+      "sourceAvailable": true,
+      "repoVisibility": "Private",
+      "highlights": [
+        "Complete source code available for commercial buyout or single-company license",
+        "Desktop wrapper plus browser-based LAN workstation dashboard",
+        "Structured stock movements, low-stock alerts, and audit-ready CSV exports"
+      ]
+    }
+  ]
+}

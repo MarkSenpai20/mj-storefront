@@ -1,102 +1,68 @@
 {
   "brand": {
-    "name": "Build Archive",
+    "name": "MJ's Storefront",
     "headline": "Compiled builds and private-source systems.",
-    "tagline": "Standalone desktop and mobile binaries distributed via GitHub Releases, alongside private-repository systems available for licensing.",
+    "tagline": "Direct downloads for free desktop, mobile, and web releases. Contact me to negotiate licensing or full source code access.",
     "repoStatus": "Private source repositories · Direct release distribution",
     "licensingNote": "Core repositories remain private. Paid listings include commercial licensing, source-code transfer, or custom deployment negotiation via the contact channels below.",
-    "copyright": "2026 Build Archive. Static release registry."
+    "copyright": "2026"
   },
   "contacts": [
     {
       "id": "email",
       "label": "Email",
-      "handle": "dev@example.com",
-      "url": "mailto:dev@example.com",
-      "copyValue": "dev@example.com"
+      "handle": "jhonangelocruz@gmail.com",
+      "url": "mailto:jhonangelocruz@gmail.com",
+      "copyValue": "jhonangelocruz@gmail.com"
     },
     {
       "id": "github",
       "label": "GitHub",
-      "handle": "github.com/your-username",
-      "url": "https://github.com/your-username",
-      "copyValue": "https://github.com/your-username"
+      "handle": "@MarkSenpai20",
+      "url": "https://github.com/MarkSenpai20",
+      "copyValue": "@MarkSenpai20"
     },
     {
       "id": "facebook",
       "label": "Facebook",
-      "handle": "facebook.com/your-handle",
-      "url": "https://facebook.com/your-handle",
-      "copyValue": "https://facebook.com/your-handle"
+      "handle": "N/A",
+      "url": "",
+      "copyValue": "N/A"
     },
     {
       "id": "discord",
       "label": "Discord",
-      "handle": "@your_handle",
+      "handle": "N/A",
       "url": "",
-      "copyValue": "@your_handle"
+      "copyValue": "N/A"
     }
   ],
   "apps": [
     {
-      "id": "slatediff",
-      "title": "SlateDiff",
-      "summary": "Offline folder and binary comparison tool built for fast checksum verification and local directory audits.",
-      "description": "SlateDiff compares local directory trees and single binary artifacts without uploading files or requiring a runtime installer. Review structural changes side by side, inspect added or removed entries with timestamps and byte sizes, and export plain-text audit manifests directly from the desktop or Android companion build.",
-      "pricing": "free",
-      "priceLabel": "Free Release",
-      "platforms": ["Windows", "Android"],
-      "version": "1.4.2",
-      "releaseTag": "slatediff-v1.4.2",
-      "fileSize": "18.4 MB",
-      "checksum": "8f14e45fceea167a5a36dedd4bea2543a9b7c2d10e48f3a1204c9e2b77d6a510",
-      "downloadUrl": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-win-x64.exe",
-      "downloads": [
-        {
-          "label": "Windows x64 Portable (.exe)",
-          "fileSize": "18.4 MB",
-          "url": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-win-x64.exe"
-        },
-        {
-          "label": "Android Companion (.apk)",
-          "fileSize": "9.2 MB",
-          "url": "https://github.com/your-username/your-repo/releases/download/slatediff-v1.4.2/SlateDiff-1.4.2-android.apk"
-        }
-      ],
-      "image": "./assets/slatediff.jpg",
-      "imageTone": "light",
-      "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "sourceAvailable": false,
-      "repoVisibility": "Private",
-      "highlights": [
-        "Portable single-file Windows executable with zero registry writes",
-        "Android APK viewer for reviewing exported directory diff reports",
-        "Built-in SHA-256 hash check before confirming file replacements"
-      ]
-    },
-    {
-      "id": "ledgergrid",
-      "title": "LedgerGrid",
-      "summary": "Offline-first inventory, stock ledger, and dispatch tracking system designed for small warehouses and local operations.",
-      "description": "LedgerGrid manages SKU catalogs, aisle locations, reorder thresholds, and daily dispatch queues from a fast local database with zero mandatory cloud subscription. Built for teams that need predictable desktop and LAN web access, clean CSV exports, and full ownership of the underlying source code.",
+      "id": "striplab-studio",
+      "title": "StripLab Studio",
+      "summary": "Note: Both files contain the exact same version of StripLab Studio (v1.0.0). Choose Setup for a permanent installation or Portable if you want to carry it on a USB drive and run it immediately.",
+      "description": "## StripLab Studio v1.0.0 (Windows x64)\n\nFirst standalone Windows release of **StripLab Studio** — an offline-first Photobooth Strip Studio, Shape-Tracing Template Editor, Mobile Upload & Layer Editor, and Live TV Display packaged with Electron.\n\n---\n\n### Which file should I download?\n\n| File | Size | Best for | Details |\n| :--- | :--- | :--- | :--- |\n| **`StripLab-Studio-Setup-1.0.0.exe`** | ~134.20 MB | **Daily / dedicated booth PCs** | Standard Windows installer. Lets you choose the install folder, creates Start Menu / Desktop shortcuts, and can be uninstalled cleanly from Windows Settings. |\n| **`StripLab-Studio-Portable-1.0.0.exe`** | ~119.50 MB | **USB drives, quick demos, or locked PCs** | Single standalone executable — no installation or admin rights needed. Double-click to run directly from any folder or flash drive. |\n\n> **Note:** Both files contain the exact same version of StripLab Studio (`v1.0.0`). Choose **Setup** for a permanent installation or **Portable** if you want to carry it on a USB drive and run it immediately.\n\n---\n\n### What's Included in v1.0.0\n- **Operator Control Panel (`/`)** — Queue & Gallery manager (search, filter, Spotlight re-push, Hide/Restore on TV, Download PNG, Delete), Shape-Tracing Template & Hole Detector, Event Hero Editor, and offline QR code connection panel.\n- **Mobile Upload & Layer Editor (`/upload`)** — 4-step workflow with auto-increment control numbers, filename sanitization, template picker, drag/pinch-zoom canvas compositor with silhouette masking, layer controls (Bring Forward / Send Backward / Lock / Hide), and native-resolution PNG export.\n- **Live TV Display (`/display`)** — Multi-window kiosk display supporting **Spotlight + Wall**, **Floating Wall**, and **Slideshow Carousel** modes, toggleable corner QR badge, and keyboard shortcuts (`F` for fullscreen, `R` to replay latest).\n- **3 Built-In Sample Templates** — Generated automatically on first launch (`2x6 Classic 3-Slot Strip`, `4-Slot Grid Polaroid`, and `Wavy Shaped 3-Slot Collage`).\n- **Offline Embedded Server** — Runs locally on `http://localhost:3000` with full SPA routing and custom matte-dark app icon.\n\n---\n\n### Notes\n- **System Requirements:** Windows 10 / 11 (64-bit).\n- **Windows SmartScreen:** This build is unsigned, so Windows may show a *\"Windows protected your PC\"* prompt on first launch. Click **More info → Run anyway** to open the app.\n- **Port 3000:** If another app is already using port `3000`, StripLab Studio will reuse the existing server instead of crashing.",
       "pricing": "paid",
-      "priceLabel": "Source Licensing",
-      "platforms": ["Windows", "Web"],
-      "version": "2.1.0",
-      "releaseTag": "ledgergrid-v2.1.0",
-      "fileSize": "Private Source Package",
+      "priceLabel": "$84",
+      "platforms": [
+        "Windows",
+        "Android",
+        "Web"
+      ],
+      "version": "1.0.0",
+      "releaseTag": "striplab-studio-v1.0.0",
+      "fileSize": "134 mb",
       "checksum": "",
       "downloadUrl": "",
       "downloads": [],
-      "image": "./assets/ledgergrid.jpg",
-      "imageTone": "dark",
-      "videoUrl": "",
+      "image": "./assets/StripLab.png",
+      "imageTone": "light",
       "sourceAvailable": true,
       "repoVisibility": "Private",
       "highlights": [
-        "Complete source code available for commercial buyout or single-company license",
-        "Desktop wrapper plus browser-based LAN workstation dashboard",
-        "Structured stock movements, low-stock alerts, and audit-ready CSV exports"
+        "Portable Single File Build",
+        "Setup File Build"
       ]
     }
   ]

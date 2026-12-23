@@ -106,6 +106,47 @@
         "Real-time Socket.IO sync across Stage, Admin, Scanner, and Studio views",
         "Ed25519 offline machine-bound licensing & scrypt PIN-protected admin panel"
       ]
+    },
+    {
+      "id": "comelec-student-voting-system",
+      "title": "COMELEC Student Voting System",
+      "summary": "Offline-ready, LAN-hosted student organization voting system with anonymous ballots, QR access, and printable canvass reports.",
+      "description": "COMELEC Student Voting System is an offline-ready, LAN-hosted Windows desktop application built for student organization elections. It runs a local Express server backed by SQLite so an entire campus precinct can vote over a zero-internet Wi-Fi router without relying on external cloud services.\n\nVoters sign in with their Student ID and PIN strictly to verify eligibility—actual ballot choices are stored anonymously with zero link back to voter identity. Every submitted ballot generates a verifiable receipt hash, and administrators get a full console for managing elections, positions, candidates, voter rosters, live turnout, compressed SQLite backups, and printable canvass reports.",
+      "pricing": "free",
+      "priceLabel": "Free Release",
+      "platforms": [
+        "Windows"
+      ],
+      "version": "1.0.0",
+      "releaseTag": "comelec-v1.0.0",
+      "fileSize": "157.91 MB",
+      "checksum": "D976A83F0FC03CBF47E19B4A28CAE6463F7B2B5528AC7A18341732F8B9226063",
+      "downloadUrl": "https://github.com/MarkSenpai20/mj-storefront/releases/download/comelec-v1.0.0/COMELEC.Student.Voting.System-Setup-1.0.0-x64.exe",
+      "downloads": [
+        {
+          "label": "Setup",
+          "fileSize": "157.91 MB",
+          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/comelec-v1.0.0/COMELEC.Student.Voting.System-Setup-1.0.0-x64.exe"
+        },
+        {
+          "label": "Portable",
+          "fileSize": "139.56 MB",
+          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/comelec-v1.0.0/COMELEC.Student.Voting.System-Portable-1.0.0-x64.exe"
+        }
+      ],
+      "image": "./assets/comelec.png",
+      "imageTone": "dark",
+      "videoUrl": "",
+      "sourceAvailable": true,
+      "repoVisibility": "Private",
+      "highlights": [
+        "Offline-first local SQLite database with automated compressed backups",
+        "Strict voter-ballot separation with anonymous atomic vote submission",
+        "Automatic local LAN IPv4 detection with offline Wi-Fi & ballot QR poster generator",
+        "Verifiable receipt hashes, live turnout board, and printable canvass reports",
+        "First-run hashed Admin Console passcode setup (zero mock/demo data)",
+        "Both Setup installer and Portable single-file Windows builds available"
+      ]
     }
   ]
 }

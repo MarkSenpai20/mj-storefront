@@ -49,20 +49,26 @@
         "Windows",
         "Web"
       ],
-      "version": "1.0.0",
-      "releaseTag": "striplab-studio-v1.0.0",
-      "fileSize": "120",
-      "checksum": "",
-      "downloadUrl": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.0.0/StripLab-Studio-Portable-1.0.0.exe",
+      "version": "1.1.0",
+      "releaseTag": "striplab-studio-v1.1.0",
+      "fileSize": "134 mb",
+      "checksum": "sha256:69cf071e31beb01295a83370c876f94fd968f67ad7b36b75f75e4f5406e44e33",
+      "downloadUrl": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.1.0/StripLab-Studio-Setup-1.1.0.exe",
       "downloads": [
         {
           "label": "Setup Release",
           "fileSize": "134 mb",
-          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.0.0/StripLab-Studio-Setup-1.0.0.exe"
+          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.1.0/StripLab-Studio-Setup-1.1.0.exe"
+        },
+        {
+          "label": "Portable Release",
+          "fileSize": "119 mb",
+          "url": "https://github.com/MarkSenpai20/mj-storefront/releases/download/striplab-studio-v1.1.0/StripLab-Studio-Portable-1.1.0.exe"
         }
       ],
       "image": "./assets/StripLab.png",
       "imageTone": "light",
+      "videoUrl": "",
       "sourceAvailable": true,
       "repoVisibility": "Private",
       "highlights": [
@@ -89,6 +95,7 @@
       "downloads": [],
       "image": "./assets/bingo.png",
       "imageTone": "dark",
+      "videoUrl": "",
       "sourceAvailable": true,
       "repoVisibility": "Private",
       "highlights": [
